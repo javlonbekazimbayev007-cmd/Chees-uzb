@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shaxmat & Shashka</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <!-- 1. Kirish animatsiyasi -->
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <div class="splash-badge">♛ ⛂</div>
+      <h1 class="welcome-text">Xush kelibsiz!</h1>
+      <p class="welcome-sub">Shaxmat va Shashka arenasi</p>
+    </div>
+  </div>
+
+  <!-- 2. Bosh menyu -->
+  <main id="menuScreen" class="screen hidden">
+    <header class="hero">
+      <span class="tag">MOBILE ARENA</span>
+      <h2>O‘yinni tanlang</h2>
+      <p>Har ikki o‘yinda ham Onlayn, 2 kishilik va Bot rejimlari mavjud</p>
+    </header>
+
+    <section class="game-section">
+      <div class="section-title">
+        <span>♛ Shaxmat</span>
+      </div>
+      <div class="menu-stack">
+        <button class="menu-btn" data-game="chess" data-mode="local">
+          <span>2 kishilik</span>
+          <small>Bir telefonda navbatma-navbat</small>
+        </button>
+        <button class="menu-btn" data-game="chess" data-mode="online">
+          <span>Onlayn</span>
+          <small>Xona kodi orqali do‘st bilan</small>
+        </button>
+        <button class="menu-btn" data-game="chess" data-mode="bot">
+          <span>Bot bilan o‘ynash</span>
+          <small>Aqlli AI raqibga qarshi</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="game-section checkers-section">
+      <div class="section-title">
+        <span>⛂ Shashka</span>
+      </div>
+      <div class="menu-stack">
+        <button class="menu-btn alt" data-game="checkers" data-mode="local">
+          <span>2 kishilik</span>
+          <small>Bir telefonda navbatma-navbat</small>
+        </button>
+        <button class="menu-btn alt" data-game="checkers" data-mode="online">
+          <span>Onlayn</span>
+          <small>Xona kodi orqali do‘st bilan</small>
+        </button>
+        <button class="menu-btn alt" data-game="checkers" data-mode="bot">
+          <span>Bot bilan o‘ynash</span>
+          <small>Avtomatik AI raqib</small>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. O'yin ekrani -->
+  <section id="gameScreen" class="screen hidden">
+    <div class="topbar">
+      <button id="backBtn" class="ghost-btn">← Menyu</button>
+      <div class="game-meta">
+        <strong id="gameTitle">Shaxmat</strong>
+        <span id="modeBadge">2 kishilik</span>
+      </div>
+      <button id="flipBtn" class="ghost-btn">↻</button>
+    </div>
+
+    <div id="statusBar" class="status-bar">Tayyor</div>
+
+    <div id="onlinePanel" class="online-panel hidden">
+      <div class="online-row">
+        <button id="createRoomBtn" class="accent-btn">Xona yaratish</button>
+        <code id="roomCodeText" class="room-code">Kod: —</code>
+      </div>
+      <div class="online-row">
+        <input id="joinCodeInput" type="text" placeholder="Do‘st kodi..." />
+        <button id="joinRoomBtn" class="accent-btn">Ulanish</button>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board"></div>
+      <div id="flyLayer" class="fly-layer"></div>
+    </div>
+
+    <div class="bottom-controls">
+      <button id="undoBtn" class="ctrl-btn">Orqaga</button>
+      <button id="resetBtn" class="ctrl-btn primary">Qayta boshlash</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
